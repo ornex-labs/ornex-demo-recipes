@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Recipe Book</h1></div>
+</div>
+
+<section class="card">
+  <h2>Add New Recipe</h2>
+  <form class="form-row" method="post">
+    <label class="field">Name <input name="name" required></label>
+    <label class="field">Ingredients (comma-separated) <input name="ingredients" required></label>
+    <label class="field">Time (minutes) <input name="prep_time" type="number" required></label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<div class="columns">
+  <section class="card">
+    <div class="card-head"><h2>All Recipes</h2>
+      <form class="search" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search ingredients..."><button class="btn quiet small">Search</button></form>
+    </div>
+    {% if recipes %}
+    <ul class="list">
+      {% for r in recipes %}
+      <li class="item"><strong>{{ r.name }}</strong> <span class="meta">{{ r.prep_time }} mins | {{ r.ingredients }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty"><strong>No recipes yet</strong></div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Quick Recipes (<= 30m)</h2>
+    {% if quick_recipes %}
+    <ul class="list">
+      {% for r in quick_recipes %}
+      <li class="item"><strong>{{ r.name }}</strong> <span class="meta">{{ r.prep_time }} mins</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty"><strong>No quick recipes</strong></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

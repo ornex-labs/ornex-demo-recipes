@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ config.LANGUAGE }}" data-theme="{{ config.THEME }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ config.NAME }}{% endblock %}</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E{{ config.ICON }}%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"><span aria-hidden="true">{{ config.ICON }}</span> {{ config.NAME }}</a>
+      <nav>{% block nav %}{% endblock %}</nav>
+    </header>
+    <main class="page {% block width %}{% endblock %}">
+      {% for kind, message in get_flashed_messages(with_categories=true) %}
+        <p class="flash {{ kind }}" role="status">{{ message }}</p>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='site.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
