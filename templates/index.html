@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>Recipe Book</h1>
+      <p class="lead">Manage your favorite recipes, search by ingredient, and find quick meals.</p>
+    </div>
+  </div>
+
+  <div class="columns">
+    <section class="card">
+      <h2>Add Recipe</h2>
+      <form class="form-row" method="post" action="/recipes">
+        <label class="field">Name
+          <input name="name" required placeholder="e.g., Pancakes">
+        </label>
+        <label class="field">Ingredients (comma-separated)
+          <input name="ingredients" required placeholder="e.g., flour, milk, eggs">
+        </label>
+        <label class="field">Preparation time (minutes)
+          <input type="number" name="prep_time" required min="1" placeholder="e.g., 20">
+        </label>
+        <button class="btn">Add Recipe</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Quick Recipes (&le; 30 mins)</h2>
+        <a class="btn quiet small" href="/?filter=quick">View Only Quick</a>
+      </div>
+      {% if quick_recipes %}
+        <ul class="list">
+          {% for recipe in quick_recipes %}
+            <li class="item">
+              <div class="item-main">
+                <strong>{{ recipe.name }}</strong>
+                <span class="meta">{{ recipe.prep_time }} mins &bull; {{ recipe.ingredients }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text">No quick recipes found.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>{% if show_only_quick %}Quick Recipes Only{% else %}All Recipes{% endif %}</h2>
+      <form class="search" method="get">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search ingredient...">
+        <button class="btn quiet small">Search</button>
+        {% if q or show_only_quick %}
+          <a class="btn quiet small" href="/">Reset</a>
+        {% endif %}
+      </form>
+    </div>
+
+    {% if recipes %}
+      <ul class="list">
+        {% for recipe in recipes %}
+          <li class="item">
+            <div class="item-main">
+              <strong>{{ recipe.name }}</strong>
+              <span class="meta">Preparation time: {{ recipe.prep_time }} minutes</span>
+              <span class="meta">Ingredients: {{ recipe.ingredients }}</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty">
+        <strong>No recipes yet</strong>
+        <p>Add your first recipe above or try a different search.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
